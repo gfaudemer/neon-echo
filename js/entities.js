@@ -112,7 +112,7 @@
         G.hint = target && target.prompt ? { e: target, text: target.prompt } : null;
         if (this.state === 'free' && this.castT === 0) {
           if (In.pressed('interact') || (In.pressed('sword') && target)) {
-            if (target) { this.interact(target); }
+            if (target) { this.startInteract(target); }
             else if (In.pressed('sword')) this.startSwing();
           } else if (In.pressed('sword')) this.startSwing();
           if (In.pressed('item')) this.useItem();
@@ -214,13 +214,13 @@
       const px = this.x + DX[this.dir] * 9, py = this.y + DY[this.dir] * 9;
       let best = null, bd = 1e9;
       for (const e of G.ents) {
-        if (!e.interact || e.dead || e.noInteract) continue;
+        if (e === this || !e.interact || e.dead || e.noInteract) continue;
         const dx = Math.abs(e.x - px) - (e.hw + 5), dy = Math.abs(e.y - py) - (e.hh + 5);
         if (dx < 0 && dy < 0) { const d = Math.hypot(e.x - this.x, e.y - this.y); if (d < bd) { bd = d; best = e; } }
       }
       return best;
     }
-    interact(e) {
+    startInteract(e) {
       const G = GM();
       NE.Audio.sfx('select');
       G.run(async () => { await e.interact(this); });
