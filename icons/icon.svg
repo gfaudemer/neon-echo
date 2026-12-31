@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="NEON ECHO">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#1e0a3f"/>
+      <stop offset="55%" stop-color="#0a041a"/>
+      <stop offset="100%" stop-color="#05030c"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff27a"/>
+      <stop offset="46%" stop-color="#ff8a4d"/>
+      <stop offset="100%" stop-color="#ff2bd6"/>
+    </linearGradient>
+    <filter id="g-cy" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="g-mg" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <mask id="sun-cut">
+      <rect width="512" height="512" fill="#fff"/>
+      <rect x="40" y="256" width="432" height="8" fill="#000"/>
+      <rect x="40" y="280" width="432" height="10" fill="#000"/>
+      <rect x="40" y="308" width="432" height="12" fill="#000"/>
+      <rect x="40" y="340" width="432" height="15" fill="#000"/>
+      <rect x="40" y="376" width="432" height="18" fill="#000"/>
+      <rect x="40" y="416" width="432" height="22" fill="#000"/>
+    </mask>
+    <clipPath id="frame">
+      <rect width="512" height="512" rx="96"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <circle cx="256" cy="256" r="228" fill="#ff2bd6" opacity="0.16"/>
+
+    <!-- Soleil synthwave découpé -->
+    <circle cx="256" cy="256" r="196" fill="url(#sun)" mask="url(#sun-cut)"/>
+
+    <!-- Écho magenta décalé -->
+    <g fill="none" stroke="#ff2bd6" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" opacity="0.72" filter="url(#g-mg)" transform="translate(8,2)">
+      <polygon points="256,96 348,224 256,262 164,224"/>
+      <polyline points="172,262 256,412 340,262 256,294 172,262"/>
+      <polyline points="130,180 86,244 130,308"/>
+      <polyline points="382,180 426,244 382,308"/>
+    </g>
+
+    <!-- Emblème losange + ondes d'écho cyan -->
+    <g fill="none" stroke="#00f0ff" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" filter="url(#g-cy)">
+      <polygon points="256,96 348,224 256,262 164,224"/>
+      <line x1="256" y1="96" x2="220" y2="244"/>
+      <line x1="256" y1="96" x2="292" y2="244"/>
+      <polyline points="172,262 256,412 340,262 256,294 172,262"/>
+      <line x1="256" y1="412" x2="218" y2="282"/>
+      <line x1="256" y1="412" x2="294" y2="282"/>
+      <polyline points="148,162 106,244 148,326"/>
+      <polyline points="120,192 78,244 120,296"/>
+      <polyline points="364,162 406,244 364,326"/>
+      <polyline points="392,192 434,244 392,296"/>
+    </g>
+
+    <!-- Cœur lumineux blanc -->
+    <g fill="none" stroke="#f0ffff" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+      <polygon points="256,96 348,224 256,262 164,224"/>
+      <polyline points="172,262 256,412 340,262 256,294 172,262"/>
+      <polyline points="148,162 106,244 148,326"/>
+      <polyline points="120,192 78,244 120,296"/>
+      <polyline points="364,162 406,244 364,326"/>
+      <polyline points="392,192 434,244 392,296"/>
+    </g>
+  </g>
+</svg>

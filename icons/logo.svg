@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" role="img" aria-label="NEON ECHO — Protocole Zéro">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#200b48"/>
+      <stop offset="60%" stop-color="#0b0520"/>
+      <stop offset="100%" stop-color="#05030c"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff27a"/>
+      <stop offset="46%" stop-color="#ff8a4d"/>
+      <stop offset="100%" stop-color="#ff2bd6"/>
+    </linearGradient>
+    <filter id="g-cy" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="g-mg" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <mask id="sun-cut">
+      <rect x="0" y="0" width="512" height="512" fill="#fff"/>
+      <rect x="40" y="256" width="432" height="8" fill="#000"/>
+      <rect x="40" y="280" width="432" height="10" fill="#000"/>
+      <rect x="40" y="308" width="432" height="12" fill="#000"/>
+      <rect x="40" y="340" width="432" height="15" fill="#000"/>
+      <rect x="40" y="376" width="432" height="18" fill="#000"/>
+      <rect x="40" y="416" width="432" height="22" fill="#000"/>
+    </mask>
+  </defs>
+
+  <rect width="960" height="280" rx="24" fill="url(#bg)"/>
+  <rect x="12" y="12" width="936" height="256" rx="18" fill="none" stroke="#00f0ff" stroke-width="1.5" opacity="0.28"/>
+
+  <!-- Grille subtile -->
+  <g stroke="#00f0ff" stroke-width="1" opacity="0.06">
+    <line x1="0" y1="70" x2="960" y2="70"/>
+    <line x1="0" y1="140" x2="960" y2="140"/>
+    <line x1="0" y1="210" x2="960" y2="210"/>
+    <line x1="280" y1="0" x2="280" y2="280"/>
+    <line x1="480" y1="0" x2="480" y2="280"/>
+    <line x1="680" y1="0" x2="680" y2="280"/>
+  </g>
+
+  <!-- Emblème assorti à l'icône -->
+  <g transform="translate(144, 140) scale(0.45) translate(-256, -256)">
+    <circle cx="256" cy="256" r="228" fill="#ff2bd6" opacity="0.18"/>
+    <circle cx="256" cy="256" r="196" fill="url(#sun)" mask="url(#sun-cut)"/>
+    <g fill="none" stroke="#ff2bd6" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" opacity="0.7" filter="url(#g-mg)" transform="translate(8,2)">
+      <polygon points="256,96 348,224 256,262 164,224"/>
+      <polyline points="172,262 256,412 340,262 256,294 172,262"/>
+      <polyline points="130,180 86,244 130,308"/>
+      <polyline points="382,180 426,244 382,308"/>
+    </g>
+    <g fill="none" stroke="#00f0ff" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" filter="url(#g-cy)">
+      <polygon points="256,96 348,224 256,262 164,224"/>
+      <line x1="256" y1="96" x2="220" y2="244"/>
+      <line x1="256" y1="96" x2="292" y2="244"/>
+      <polyline points="172,262 256,412 340,262 256,294 172,262"/>
+      <polyline points="148,162 106,244 148,326"/>
+      <polyline points="120,192 78,244 120,296"/>
+      <polyline points="364,162 406,244 364,326"/>
+      <polyline points="392,192 434,244 392,296"/>
+    </g>
+    <g fill="none" stroke="#f0ffff" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+      <polygon points="256,96 348,224 256,262 164,224"/>
+      <polyline points="172,262 256,412 340,262 256,294 172,262"/>
+      <polyline points="148,162 106,244 148,326"/>
+      <polyline points="364,162 406,244 364,326"/>
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <g font-family="'Share Tech Mono', Consolas, 'Lucida Console', 'Courier New', monospace" font-weight="700" font-size="88" letter-spacing="10">
+    <text x="278" y="148" fill="#ff2bd6" opacity="0.45">NEON</text>
+    <text x="282" y="148" fill="#e8ffff" filter="url(#g-cy)">NEON</text>
+    <text x="580" y="148" fill="#00f0ff" opacity="0.45">ECHO</text>
+    <text x="576" y="148" fill="#ffe8fb" filter="url(#g-mg)">ECHO</text>
+  </g>
+
+  <!-- Ligne & sous-titre -->
+  <rect x="282" y="176" width="144" height="2" fill="#00f0ff" opacity="0.8"/>
+  <rect x="428" y="173" width="8" height="8" fill="#ff2bd6"/>
+  <rect x="752" y="173" width="8" height="8" fill="#ff2bd6"/>
+  <rect x="762" y="176" width="130" height="2" fill="#ff2bd6" opacity="0.8"/>
+
+  <text x="594" y="185" text-anchor="middle" font-family="'Share Tech Mono', Consolas, 'Lucida Console', 'Courier New', monospace" font-size="22" letter-spacing="9" fill="#ffb8f0" filter="url(#g-mg)">PROTOCOLE ZÉRO</text>
+
+  <text x="588" y="228" text-anchor="middle" font-family="'Share Tech Mono', Consolas, 'Lucida Console', 'Courier New', monospace" font-size="13" letter-spacing="4" fill="#7a72b8">ACTION-AVENTURE CYBERPUNK · MERIDIAN-7 · HORS LIGNE</text>
+</svg>

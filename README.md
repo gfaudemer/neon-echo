@@ -15,6 +15,17 @@ installation, aucune dépendance. Si votre navigateur bloque le stockage local s
 (le jeu l’indique alors sur l’écran de sauvegarde), servez le dossier avec n’importe quel serveur statique,
 par exemple `python -m http.server`.
 
+## Application installable (PWA) et mode hors ligne
+
+Le dépôt inclut un manifeste (`manifest.webmanifest`), un service worker (`sw.js`), un favicon et un jeu
+complet d’icônes (`icons/`). Servi en `https://` ou depuis `http://localhost` / `127.0.0.1` (par exemple
+avec `python -m http.server 8000`), le jeu peut être **installé** comme application autonome sur ordinateur
+ou mobile et fonctionne intégralement **hors ligne** après le premier chargement. En ouverture directe
+`file://`, le service worker est ignoré automatiquement afin d’éviter toute erreur.
+
+Lors d’une mise à jour des fichiers statiques, incrémentez `CACHE_NAME` dans `sw.js` pour renouveler le
+cache client.
+
 ## Histoire
 
 Meridian-7, 3 h 47 du matin, sous la pluie. Vous êtes **Vex**, coureur des Bas-Fonds, avec **ECHO**, une IA
@@ -72,9 +83,9 @@ HTML + JavaScript « vanilla » sur un `<canvas>`, sans bibliothèque, sans imag
 - scripts classiques (`<script>`), donc jouable directement depuis un fichier local.
 
 ```
-index.html
+index.html · manifest.webmanifest · sw.js · favicon.ico · icons/
 js/  core · audio · gfx · tiles · world · sprites · entities · props · enemies
-     ui · menus · pause · game · maps_city · maps_dungeons · scripts · main
+     ui · menus · pause · game · maps_city · maps_dungeons · scripts · main · pwa
 ```
 
 ### Outils de debug (console du navigateur)
