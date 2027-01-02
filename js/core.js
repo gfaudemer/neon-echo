@@ -183,7 +183,7 @@
   window.addEventListener('pointerdown', () => { In.anyPressed = true; }, true);
 
   function pollPad() {
-    if (!navigator.getGamepads) return null;
+    if (!navigator.getGamepads) { In.ax = 0; In.ay = 0; return null; }
     const pads = navigator.getGamepads();
     for (const p of pads) {
       if (!p || !p.connected) continue;
@@ -195,9 +195,10 @@
         pause: b(9), map: b(8), slot1: false, slot2: false, slot3: false, slot4: false,
       };
       if (Math.hypot(ax, ay) > 0.3) { In.ax = ax; In.ay = ay; } else { In.ax = 0; In.ay = 0; }
-      if (Object.values(r).some(Boolean)) { In.lastDevice = 'pad'; In.anyPressed = true; }
+      if (Object.values(r).some(Boolean) || Math.abs(ax) > 0.35 || Math.abs(ay) > 0.35) { In.lastDevice = 'pad'; In.anyPressed = true; }
       return r;
     }
+    In.ax = 0; In.ay = 0;
     return null;
   }
 

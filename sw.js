@@ -1,7 +1,7 @@
 /* NEON ECHO — Service Worker (mode hors ligne + cache versionné) */
 'use strict';
 
-const CACHE_NAME = 'neonecho-v1';
+const CACHE_NAME = 'neonecho-v2';
 
 const PRECACHE_ASSETS = [
   './',
